@@ -8,5 +8,6 @@
     "url": "https://sellercrowd.com"
   },
   "homepage": "https://sellercrowd.com",
+  "skills": "./skills/",
   "mcpServers": "./.mcp.json"
 }
