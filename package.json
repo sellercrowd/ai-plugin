@@ -1,0 +1,15 @@
+{
+  "name": "sellercrowd",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.30.3",
+  "scripts": {
+    "build": "aipm build",
+    "check": "aipm validate",
+    "scaffold": "aipm scaffold"
+  },
+  "devDependencies": {
+    "@ai-plugin-marketplace/cli": "^0.7.0",
+    "@ai-plugin-marketplace/core": "^0.10.0"
+  }
+}

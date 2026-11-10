@@ -1,0 +1,15 @@
+{
+  "name": "sellercrowd",
+  "owner": {
+    "name": "SellerCrowd",
+    "url": "https://sellercrowd.com"
+  },
+  "description": "SellerCrowd plugins for AI assistants",
+  "plugins": [
+    {
+      "name": "sellercrowd",
+      "source": "./plugins/sellercrowd",
+      "description": "Search SellerCrowd intel on advertisers, agencies, RFPs and org charts from your AI assistant"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "sellercrowd": {
+      "type": "http",
+      "url": "https://sellercrowd.com/mcp"
+    }
+  }
+}
