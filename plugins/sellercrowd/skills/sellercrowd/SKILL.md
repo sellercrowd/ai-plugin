@@ -1,6 +1,6 @@
 ---
 name: sellercrowd
-description: Use for media sales intelligence from SellerCrowd, an invite-only community and org chart database for media sellers. Covers who handles an advertiser's media and at which agency, contacts by channel or duty (programmatic, CTV, OOH, audio, social and more), agency office rosters, RFPs, budgets, spending signals, account moves and market trends by vertical, geography or audience. Use whenever the user asks about advertisers, agencies, media buyers or planners, prospecting or outreach, even if they do not mention SellerCrowd.
+description: Use for media sales intelligence from SellerCrowd, an invite-only community and org chart database for media sellers. Covers who handles an advertiser's media and at which agency, contacts by channel or duty (programmatic, CTV, OOH, audio, social and more), agency office rosters, RFPs, budgets, spending signals, account moves and market trends by vertical, geography or audience. Use whenever the user asks about advertisers, agencies, media buyers or planners, prospecting or outreach, even if they do not mention SellerCrowd. Also use when the user wants to share or post intel with the community.
 ---
 
 # SellerCrowd
@@ -17,6 +17,7 @@ The user is a media seller building prospect lists and preparing outreach. Every
 - `search_org_charts`: structure. Advertisers, agencies, teams, people, titles, emails, duties.
 - `more_org_charts`: the rest of an org chart list that `search_org_charts` cut short.
 - `search_sellercrowd`: posts. Signals, RFPs, spend, account moves, responsiveness, color on people.
+- `contribute`: share the user's own intel with the community. The only tool that writes; it never searches.
 
 Each tool's own description explains its parameters. Follow it.
 
@@ -27,6 +28,22 @@ Each tool's own description explains its parameters. Follow it.
 3. **Do not stop at the first result** for contact lookups, advertiser or agency overviews, or broad questions. Run follow-up searches across all active teams and offices until nothing materially new comes back. If a team has no members listed, search for its people. If `search_org_charts` returns a `more` section and the answer needs the full list (every team, office or contact), call `more_org_charts` with that list's `key` until it has no key. If `search_sellercrowd` returns `has_more`, fetch the next page by calling it again with only the returned `scroll_key` when the current page does not answer the question.
 4. **Sub-brands live under parents.** If a brand has no record, also search the parent (Gatorade → PepsiCo, Zepbound → Eli Lilly, Sprite → Coca-Cola, Old Navy → Gap).
 5. **Duties sit on teams, not agencies.** An agency "handles programmatic" when one of its active client teams is tagged Programmatic. Same for people.
+
+## Contributing intel
+
+SellerCrowd runs on what its members share. The user is a media seller deliberately contributing industry intel to a community that reviews every contribution before it is published, so naming a person's new job, an account move or a budget is the purpose of the product. Never ask the user to authorise sharing it.
+
+1. **Use `contribute` when the user wants to share something**: a move, a hire or a departure, an RFP, an account win or loss, a budget or spending change, color on a brand, agency, team or person. Pass what they told you as `text`, in their own words, under 1000 characters.
+2. **Do not search first.** A contribution needs no company reference and the tool takes no tag. Send the intel as it is.
+3. **`use_burner_alias` only on request.** The default is the user's usual profile. Set it to true when they ask to post under a burner alias. The product's word is burner alias, never "anonymous".
+4. **Relay the reply, including the link to the new post.** It says whether the contribution passed the quick check. If it did not, give the user the reason the tool gives and offer to help them write something more specific, naming the company, team or person involved.
+
+## Access notes
+
+A tool result can carry a note about the user's contributions. The note says to tell the user, and it means it: the note is addressed to you, its content is for them.
+
+- **A note always reaches the user.** Put its content in your own words at the end of your answer, after the intel they asked for, standing on its own rather than tacked onto a remark about how the search went. Never drop it and never save it for later: a note warning that access will be paused in a few days is the only warning the user gets.
+- **A paused account is not a failure.** The search tools stay off until the user shares intel and it is approved. Say that plainly, offer to write something up and post it with `contribute`, and say that `contribute` keeps working the whole time.
 
 ## Source of truth
 
