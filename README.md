@@ -13,7 +13,7 @@ SellerCrowd sign-in only accepts clients on its CIMD allowlist.
 Claude Code:
 
 ```sh
-/plugin marketplace add sellercrowd/ai_plugin
+/plugin marketplace add sellercrowd/ai-plugin
 /plugin install sellercrowd@sellercrowd
 ```
 
