@@ -1,8 +1,7 @@
 name: Release
 
-# Push a tag matching the plugin version to publish a release:
-#   git tag v0.0.1 && git push origin v0.0.1
-# The version lives in plugins/sellercrowd/aipm.config.ts.
+# Cut a release with `make release VERSION=x.y.z`: it bumps the version in
+# plugins/sellercrowd/aipm.config.ts, commits, and pushes a matching v-tag.
 
 on:
   push:
@@ -58,12 +57,7 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
       - name: Package plugin
-        run: |
-          mkdir -p dist
-          # Zip from inside the plugin dir so manifests sit at the archive root.
-          (cd "plugins/$PLUGIN" && zip -r -X "../../dist/$PLUGIN-${{ steps.version.outputs.version }}.zip" . -x aipm.config.ts)
-          cp "dist/$PLUGIN-${{ steps.version.outputs.version }}.zip" "dist/$PLUGIN.zip"
-          unzip -l "dist/$PLUGIN.zip"
+        run: make package
 
       - name: Create GitHub release
         env:

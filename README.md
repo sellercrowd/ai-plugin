@@ -34,3 +34,15 @@ pnpm exec aipm validate
 ```
 
 CI runs the same build and fails when generated files are out of date.
+
+## Releasing
+
+```sh
+make release
+```
+
+It asks for the new version (Enter takes the next patch version) and a confirmation, then bumps the
+version in `plugins/sellercrowd/aipm.config.ts` and the target manifests, rebuilds, commits, tags
+`v<version>` and pushes. `make release VERSION=0.0.2` skips the prompts. The tag triggers the release workflow, which attaches `sellercrowd-<version>.zip` (and
+`sellercrowd.zip` for the `releases/latest/download/` URL) to a GitHub release. `make package`
+builds the same zip locally into `dist/`.
