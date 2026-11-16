@@ -17,8 +17,13 @@ Claude Code:
 /plugin install sellercrowd@sellercrowd
 ```
 
-ChatGPT: upload the plugin through the OpenAI plugin portal and register the MCP server URL
-`https://sellercrowd.com/mcp` there with OAuth and no predefined client.
+ChatGPT: there is no file to upload. Turn on developer mode under Settings, Apps and Connectors,
+add a custom connector pointing at `https://sellercrowd.com/mcp`, and sign in with OAuth. No
+predefined client is needed.
+
+Neither Claude nor ChatGPT installs a plugin from an uploaded archive. Claude's `.mcpb` bundles only
+carry local stdio servers, and SellerCrowd's server is remote, so the connector URL above is the
+install path for both.
 
 ## Development
 
