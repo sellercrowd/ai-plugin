@@ -64,7 +64,7 @@ Use today's date from your context.
 
 ## Links
 
-Tool results contain markdown links with relative paths such as `[OMD NY](/agencies/omd-ny)`, `/teams/...`, `/people/...` and `/posts/...`. Put `https://sellercrowd.com` in front of the path so the user can open it: `[OMD NY](https://sellercrowd.com/agencies/omd-ny)`.
+Tool results contain markdown links to `/agencies/...`, `/teams/...`, `/people/...` and `/posts/...`. A link that already starts with `https://` is ready to use: pass it through unchanged, never swap its host. A link that is still a bare path needs `https://sellercrowd.com` in front of it: `[OMD NY](/agencies/omd-ny)` becomes `[OMD NY](https://sellercrowd.com/agencies/omd-ny)`.
 
 - Link every advertiser, agency, team and person on first mention **only if** that exact entity's link appears in the tool results. Otherwise write the name without a link. Never build a path yourself. An unlinked name is fine; a made-up link is not.
 - An advertiser at an agency is a team: link it to its `/teams/` path.
