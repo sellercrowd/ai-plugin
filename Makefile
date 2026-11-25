@@ -6,12 +6,13 @@ MANIFESTS := $(wildcard $(PLUGIN_DIR)/.*-plugin/plugin.json $(PLUGIN_DIR)/.plugi
 CURRENT_VERSION = $(shell node -p "require('./$(PLUGIN_DIR)/.claude-plugin/plugin.json').version")
 NEXT_PATCH = $(shell echo $(CURRENT_VERSION) | awk -F. '{print $$1"."$$2"."$$3+1}')
 
-.PHONY: help build check package release _preflight _release
+.PHONY: help build check package zip release _preflight _release
 
 help:
 	@echo "make build                  Regenerate plugin artifacts"
 	@echo "make check                  Validate plugins"
 	@echo "make package                Build dist/$(PLUGIN)-<version>.zip"
+	@echo "make zip                    Build the zip and reveal it in Finder, for a local upload"
 	@echo "make release                Ask for a version, then commit, tag and push it"
 	@echo "make release VERSION=x.y.z  Same, without the prompts"
 
@@ -27,6 +28,11 @@ package: build check
 	cd $(PLUGIN_DIR) && zip -qr -X ../../dist/$(PLUGIN)-$(CURRENT_VERSION).zip . -x aipm.config.ts
 	cp dist/$(PLUGIN)-$(CURRENT_VERSION).zip dist/$(PLUGIN).zip
 	@unzip -l dist/$(PLUGIN).zip
+
+# Local shortcut: package, then show the zip in Finder (macOS) so it can be dragged into an upload.
+zip: package
+	@command -v open >/dev/null && open -R dist/$(PLUGIN).zip || true
+	@echo "Built $(CURDIR)/dist/$(PLUGIN).zip"
 
 release: _preflight
 ifdef VERSION
