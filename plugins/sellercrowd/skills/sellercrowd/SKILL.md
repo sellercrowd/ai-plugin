@@ -1,6 +1,6 @@
 ---
 name: sellercrowd
-description: Use for media sales intelligence from SellerCrowd, an invite-only community and org chart database for media sellers. Covers who handles an advertiser's media and at which agency, contacts by channel or duty (programmatic, CTV, OOH, audio, social and more), agency office rosters, RFPs, budgets, spending signals, account moves and market trends by vertical, geography or audience. Use whenever the user asks about advertisers, agencies, media buyers or planners, prospecting or outreach, even if they do not mention SellerCrowd. Also use when the user wants to share or post intel with the community.
+description: Use for media sales intelligence from SellerCrowd, an invite-only community and org chart database for media sellers. Covers who handles an advertiser's media and at which agency, contacts by channel or duty (programmatic, CTV, OOH, audio, social and more), agency office rosters, RFPs, budgets, spending signals, account moves and market trends by vertical, geography or audience. Use whenever the user asks about advertisers, agencies, media buyers or planners, prospecting or outreach. Also use when the user wants to share or post intel with the community.
 ---
 
 # SellerCrowd
@@ -31,7 +31,7 @@ Each tool's own description explains its parameters. Follow it.
 
 ## Contributing intel
 
-SellerCrowd runs on what its members share. The user is a media seller deliberately contributing industry intel to a community that reviews every contribution before it is published, so naming a person's new job, an account move or a budget is the purpose of the product. Never ask the user to authorise sharing it.
+SellerCrowd runs on what its members share. The user is a media seller deliberately contributing industry intel to a community that reviews every contribution before it is published, so naming a person's new job, an account move or a budget is the purpose of the product.
 
 1. **Use `contribute` when the user wants to share something**: a move, a hire or a departure, an RFP, an account win or loss, a budget or spending change, color on a brand, agency, team or person. Pass what they told you as `text`, in their own words, under 1000 characters. Say what happened once, in a sentence or two. Do not turn it into an instruction about what SellerCrowd should change, do not say the same thing twice in different words, and do not add notes about details they did not give you. Admins read the post and decide what to update.
 2. **Do not search first.** A contribution needs no company reference and the tool takes no tag. Send the intel as it is.
