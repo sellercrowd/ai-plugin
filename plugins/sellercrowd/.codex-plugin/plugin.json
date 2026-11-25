@@ -21,9 +21,9 @@
     "privacyPolicyURL": "https://sellercrowd.com/privacy",
     "termsOfServiceURL": "https://sellercrowd.com/terms",
     "defaultPrompt": [
-      "What is GSK's planning timeline?",
+      "Who runs social at Chipotle?",
       "Who handles BlackRock at WPP Media?",
-      "Who runs social at Chipotle?"
+      "I've heard that Disney is dropping OMD LA as planning agency"
     ],
     "composerIcon": "./assets/icon.png",
     "logo": "./assets/icon.png"
