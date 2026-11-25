@@ -25,6 +25,11 @@ Neither Claude nor ChatGPT installs a plugin from an uploaded archive. Claude's 
 carry local stdio servers, and SellerCrowd's server is remote, so the connector URL above is the
 install path for both.
 
+## Support
+
+Product questions and account access: support@sellercrowd.com. Security vulnerabilities:
+techsupport@sellercrowd.com, see [SECURITY.md](SECURITY.md).
+
 ## Development
 
 ```sh
