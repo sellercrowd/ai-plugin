@@ -1,0 +1,6 @@
+interface:
+  display_name: "SellerCrowd"
+  short_description: "Media sales intel, org charts and spending tips"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.png"
+  brand_color: "#2DB37F"
