@@ -5,14 +5,26 @@ MANIFESTS := $(wildcard $(PLUGIN_DIR)/.*-plugin/plugin.json $(PLUGIN_DIR)/.plugi
 # Version as stamped into the generated manifest by `aipm build`.
 CURRENT_VERSION = $(shell node -p "require('./$(PLUGIN_DIR)/.claude-plugin/plugin.json').version")
 NEXT_PATCH = $(shell echo $(CURRENT_VERSION) | awk -F. '{print $$1"."$$2"."$$3+1}')
+# Suggested version: the current one if it hasn't been tagged yet (set with `make bump`),
+# otherwise the next patch.
+SUGGESTED_VERSION = $(shell git rev-parse -q --verify "refs/tags/v$(CURRENT_VERSION)" >/dev/null && echo $(NEXT_PATCH) || echo $(CURRENT_VERSION))
 
-.PHONY: help build check package zip release _preflight _release
+# Shell fragment: prompt for a version into $$v and check it looks like x.y.z.
+define ASK_VERSION
+echo "Current version: $(CURRENT_VERSION)"; \
+printf "New version [$(SUGGESTED_VERSION)]: "; read v; v=$${v:-$(SUGGESTED_VERSION)}; v=$${v#v}; \
+echo "$$v" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$$' || { echo "Version must look like x.y.z"; exit 1; }
+endef
+
+.PHONY: help build check package zip bump release _preflight _bump _release
 
 help:
 	@echo "make build                  Regenerate plugin artifacts"
 	@echo "make check                  Validate plugins"
 	@echo "make package                Build dist/$(PLUGIN)-<version>.zip"
 	@echo "make zip                    Build the zip and reveal it in Finder, for a local upload"
+	@echo "make bump                   Ask for a version and set it locally (no commit, tag or push)"
+	@echo "make bump VERSION=x.y.z     Same, without the prompt"
 	@echo "make release                Ask for a version, then commit, tag and push it"
 	@echo "make release VERSION=x.y.z  Same, without the prompts"
 
@@ -34,13 +46,31 @@ zip: package
 	@command -v open >/dev/null && open -R dist/$(PLUGIN).zip || true
 	@echo "Built $(CURDIR)/dist/$(PLUGIN).zip"
 
+# Set the version in the config and every target manifest, then rebuild. Touches no git state.
+bump:
+ifdef VERSION
+	@$(MAKE) --no-print-directory _bump VERSION=$(VERSION)
+else
+	@$(ASK_VERSION); \
+	$(MAKE) --no-print-directory _bump VERSION=$$v
+endif
+
+_bump:
+	@echo "$(VERSION)" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$$' || { echo "VERSION must look like x.y.z"; exit 1; }
+	sed -i.bak -E "s/version: '[^']*'/version: '$(VERSION)'/" $(CONFIG) && rm $(CONFIG).bak
+	@grep -q "version: '$(VERSION)'" $(CONFIG) || { echo "Failed to set version in $(CONFIG)"; exit 1; }
+	@# aipm validates that each target manifest matches the config, but doesn't rewrite them.
+	@for f in $(MANIFESTS); do \
+		sed -i.bak -E 's/"version": "[^"]*"/"version": "$(VERSION)"/' $$f && rm $$f.bak; \
+		grep -q '"version": "$(VERSION)"' $$f || { echo "Failed to set version in $$f"; exit 1; }; \
+	done
+	$(MAKE) --no-print-directory build check
+
 release: _preflight
 ifdef VERSION
 	@$(MAKE) --no-print-directory _release VERSION=$(VERSION)
 else
-	@echo "Current version: $(CURRENT_VERSION)"; \
-	printf "New version [$(NEXT_PATCH)]: "; read v; v=$${v:-$(NEXT_PATCH)}; v=$${v#v}; \
-	echo "$$v" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$$' || { echo "Version must look like x.y.z"; exit 1; }; \
+	@$(ASK_VERSION); \
 	! git rev-parse -q --verify "refs/tags/v$$v" >/dev/null || { echo "Tag v$$v already exists"; exit 1; }; \
 	printf "Release v$$v and push to origin? [y/N] "; read ok; \
 	case "$$ok" in [yY]*) ;; *) echo "Aborted"; exit 1;; esac; \
@@ -56,15 +86,9 @@ _release: _preflight
 	@echo "$(VERSION)" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$$' || { echo "VERSION must look like x.y.z"; exit 1; }
 	@! git rev-parse -q --verify "refs/tags/v$(VERSION)" >/dev/null || { echo "Tag v$(VERSION) already exists"; exit 1; }
 	git pull --ff-only origin main
-	sed -i.bak -E "s/version: '[^']*'/version: '$(VERSION)'/" $(CONFIG) && rm $(CONFIG).bak
-	@grep -q "version: '$(VERSION)'" $(CONFIG) || { echo "Failed to set version in $(CONFIG)"; exit 1; }
-	@# aipm validates that each target manifest matches the config, but doesn't rewrite them.
-	@for f in $(MANIFESTS); do \
-		sed -i.bak -E 's/"version": "[^"]*"/"version": "$(VERSION)"/' $$f && rm $$f.bak; \
-		grep -q '"version": "$(VERSION)"' $$f || { echo "Failed to set version in $$f"; exit 1; }; \
-	done
-	$(MAKE) build check
+	$(MAKE) --no-print-directory _bump VERSION=$(VERSION)
 	git add -A
-	git commit -m "Release v$(VERSION)"
+	@# A version already committed after `make bump` leaves nothing to commit; just tag it.
+	git diff --cached --quiet || git commit -m "Release v$(VERSION)"
 	git tag -a "v$(VERSION)" -m "v$(VERSION)"
 	git push --atomic origin main "v$(VERSION)"

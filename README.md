@@ -50,4 +50,8 @@ It asks for the new version (Enter takes the next patch version) and a confirmat
 version in `plugins/sellercrowd/aipm.config.ts` and the target manifests, rebuilds, commits, tags
 `v<version>` and pushes. `make release VERSION=0.0.2` skips the prompts. The tag triggers the release workflow, which attaches `sellercrowd-<version>.zip` (and
 `sellercrowd.zip` for the `releases/latest/download/` URL) to a GitHub release. `make package`
-builds the same zip locally into `dist/`.
+builds the same zip locally into `dist/`; `make zip` does the same and reveals it in Finder.
+
+To set a new version locally without committing, tagging or pushing, run `make bump` (or
+`make bump VERSION=0.0.2`). A later `make release` suggests that version once it is committed, and
+only tags and pushes it.
