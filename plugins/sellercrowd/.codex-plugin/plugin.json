@@ -1,5 +1,4 @@
 {
-  "schemaVersion": "0.1.0",
   "name": "sellercrowd",
   "version": "0.0.7",
   "description": "Search SellerCrowd intel on advertisers, agencies, RFPs and org charts from your AI assistant",
@@ -12,6 +11,21 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "SellerCrowd",
-    "developerName": "SellerCrowd Inc."
+    "shortDescription": "Media sales intel & org charts",
+    "longDescription": "SellerCrowd is an invite-only intelligence platform for media sellers. Search living org charts of advertisers, their agencies, the teams that handle each account and the people on them, tagged by channel (programmatic, CTV, OOH, audio, social and more), geography and planning step. Search anonymous community intel on RFPs, budgets, spending signals, account moves, media reviews and hires. Build prospect lists, prepare outreach, and share your own intel with the community. Requires a SellerCrowd subscription with AI access enabled.",
+    "developerName": "SellerCrowd Inc.",
+    "category": "Productivity",
+    "capabilities": ["Search org charts", "Search community intel", "Share intel"],
+    "websiteURL": "https://sellercrowd.com",
+    "supportURL": "https://sellercrowd.com",
+    "privacyPolicyURL": "https://sellercrowd.com/privacy",
+    "termsOfServiceURL": "https://sellercrowd.com/terms",
+    "defaultPrompt": [
+      "What is GSK's planning timeline?",
+      "Who handles BlackRock at WPP Media?",
+      "Who runs social at Chipotle?"
+    ],
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
   }
 }
