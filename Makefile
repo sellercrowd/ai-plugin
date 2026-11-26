@@ -2,6 +2,8 @@ PLUGIN := sellercrowd
 PLUGIN_DIR := plugins/$(PLUGIN)
 CONFIG := $(PLUGIN_DIR)/aipm.config.ts
 MANIFESTS := $(wildcard $(PLUGIN_DIR)/.*-plugin/plugin.json $(PLUGIN_DIR)/.plugin/plugin.json)
+# Scratch copy of the plugin that `make package` zips from, after injecting review.json.
+STAGE := dist/stage
 # Version as stamped into the generated manifest by `aipm build`.
 CURRENT_VERSION = $(shell node -p "require('./$(PLUGIN_DIR)/.claude-plugin/plugin.json').version")
 NEXT_PATCH = $(shell echo $(CURRENT_VERSION) | awk -F. '{print $$1"."$$2"."$$3+1}')
@@ -35,10 +37,17 @@ check:
 	pnpm exec aipm validate
 
 package: build check
-	@rm -rf dist && mkdir -p dist
-	@# Zip from inside the plugin dir so manifests sit at the archive root.
-	cd $(PLUGIN_DIR) && zip -qr -X ../../dist/$(PLUGIN)-$(CURRENT_VERSION).zip . -x aipm.config.ts
+	@rm -rf dist && mkdir -p $(STAGE)
+	@# OpenAI's submission portal wants review test cases under `extensions.com.openai`, but aipm's
+	@# codex manifest schema is strict and rejects an `extensions` key, so the block lives in
+	@# review.json and is folded into a staging copy of the manifest here. Drop this once aipm
+	@# allows the key and keep the cases in the manifest instead.
+	cp -R $(PLUGIN_DIR)/. $(STAGE)/
+	node scripts/inject-review.mjs $(STAGE)
+	@# Zip from inside the staging copy so manifests sit at the archive root.
+	cd $(STAGE) && zip -qr -X ../$(PLUGIN)-$(CURRENT_VERSION).zip . -x aipm.config.ts review.json
 	cp dist/$(PLUGIN)-$(CURRENT_VERSION).zip dist/$(PLUGIN).zip
+	@rm -rf $(STAGE)
 	@unzip -l dist/$(PLUGIN).zip
 
 # Local shortcut: package, then show the zip in Finder (macOS) so it can be dragged into an upload.
