@@ -41,7 +41,9 @@ package: build check
 	@# OpenAI's submission portal wants review test cases under `extensions.com.openai`, but aipm's
 	@# codex manifest schema is strict and rejects an `extensions` key, so the block lives in
 	@# review.json and is folded into a staging copy of the manifest here. Drop this once aipm
-	@# allows the key and keep the cases in the manifest instead.
+	@# allows the key and keep the cases in the manifest instead. The same script copies the Codex
+	@# privacy policy URL into the Claude manifest as privacyPolicyUrl, which Claude's directory
+	@# submission reads but aipm's claude schema also rejects.
 	cp -R $(PLUGIN_DIR)/. $(STAGE)/
 	node scripts/inject-review.mjs $(STAGE)
 	@# Zip from inside the staging copy so manifests sit at the archive root.

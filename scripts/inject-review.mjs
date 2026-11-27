@@ -1,5 +1,9 @@
-// Folds a plugin's review.json into the staged .codex-plugin/plugin.json under
-// extensions.com.openai. See the `package` target in the Makefile for why it isn't in the manifest.
+// Adds submission-only fields to the staged manifests, because aipm's strict schemas reject them in
+// the source manifests. See the `package` target in the Makefile.
+// - review.json goes into .codex-plugin/plugin.json under extensions.com.openai.
+// - The privacy policy URL is copied from the Codex manifest (interface.privacyPolicyURL) into
+//   .claude-plugin/plugin.json as privacyPolicyUrl, which Claude's directory submission reads, so
+//   the URL lives in one place.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -9,10 +13,24 @@ if (!stage) {
   process.exit(1);
 }
 
-const manifestPath = join(stage, '.codex-plugin', 'plugin.json');
-const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
-const review = JSON.parse(readFileSync(join(stage, 'review.json'), 'utf8'));
+const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
+const writeJson = (path, value) => writeFileSync(path, `${JSON.stringify(value, null, 2)}\n`);
 
-manifest.extensions = { ...manifest.extensions, 'com.openai': review };
-writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
-console.log(`Injected review.json into ${manifestPath}`);
+const codexPath = join(stage, '.codex-plugin', 'plugin.json');
+const codex = readJson(codexPath);
+const review = readJson(join(stage, 'review.json'));
+
+codex.extensions = { ...codex.extensions, 'com.openai': review };
+writeJson(codexPath, codex);
+console.log(`Injected review.json into ${codexPath}`);
+
+const privacyPolicyUrl = codex.interface?.privacyPolicyURL;
+if (!privacyPolicyUrl) {
+  console.error(`No interface.privacyPolicyURL in ${codexPath}`);
+  process.exit(1);
+}
+const claudePath = join(stage, '.claude-plugin', 'plugin.json');
+const claude = readJson(claudePath);
+claude.privacyPolicyUrl = privacyPolicyUrl;
+writeJson(claudePath, claude);
+console.log(`Set privacyPolicyUrl in ${claudePath}`);
