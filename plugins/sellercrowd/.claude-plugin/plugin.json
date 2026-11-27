@@ -9,5 +9,6 @@
   "homepage": "https://sellercrowd.com",
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
-  "license": "Apache-2.0"
+  "license": "Apache-2.0",
+  "privacyPolicyUrl": "https://sellercrowd.com/privacy"
 }

@@ -33,18 +33,18 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build plugins
-        run: pnpm exec aipm build
+        run: make build
 
       - name: Verify the tree is clean after build
         run: |
           if [ -n "$(git status --porcelain)" ]; then
-            echo "::error::Generated files are out of date. Run 'aipm build' and commit before tagging."
+            echo "::error::Generated files are out of date. Run 'make build' and commit before tagging."
             git status --porcelain
             exit 1
           fi
 
       - name: Validate plugins
-        run: pnpm exec aipm validate
+        run: make check
 
       - name: Check tag matches plugin version
         id: version

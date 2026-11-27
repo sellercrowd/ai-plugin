@@ -26,16 +26,16 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build plugins
-        run: pnpm exec aipm build
+        run: make build
 
       - name: Verify the tree is clean after build (freshness)
         run: |
           if [ -n "$(git status --porcelain)" ]; then
-            echo "::error::Working tree is dirty after 'aipm build'. Run 'aipm build' locally and commit the regenerated artifacts."
+            echo "::error::Working tree is dirty after 'make build'. Run 'make build' locally and commit the regenerated artifacts."
             git status --porcelain
             git --no-pager diff
             exit 1
           fi
 
       - name: Validate plugins
-        run: pnpm exec aipm validate
+        run: make check

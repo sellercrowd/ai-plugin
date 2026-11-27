@@ -4,6 +4,8 @@ CONFIG := $(PLUGIN_DIR)/aipm.config.ts
 MANIFESTS := $(wildcard $(PLUGIN_DIR)/.*-plugin/plugin.json $(PLUGIN_DIR)/.plugin/plugin.json)
 # Scratch copy of the plugin that `make package` zips from, after injecting review.json.
 STAGE := dist/stage
+# Scratch copy of the repo that `make check` validates.
+CHECK_DIR := dist/check
 # Version as stamped into the generated manifest by `aipm build`.
 CURRENT_VERSION = $(shell node -p "require('./$(PLUGIN_DIR)/.claude-plugin/plugin.json').version")
 NEXT_PATCH = $(shell echo $(CURRENT_VERSION) | awk -F. '{print $$1"."$$2"."$$3+1}')
@@ -30,20 +32,28 @@ help:
 	@echo "make release                Ask for a version, then commit, tag and push it"
 	@echo "make release VERSION=x.y.z  Same, without the prompts"
 
+# `aipm build` validates too, so it runs with privacyPolicyUrl stripped from the Claude manifest,
+# which is then set again (also when the build fails, to leave the tree as it was).
 build:
-	pnpm exec aipm build
+	@node scripts/claude-privacy-url.mjs $(PLUGIN_DIR) --strip
+	@pnpm exec aipm build; status=$$?; node scripts/claude-privacy-url.mjs $(PLUGIN_DIR) && exit $$status
 
+# aipm's claude schema rejects privacyPolicyUrl, which Claude's directory requires in the committed
+# manifest (see scripts/claude-privacy-url.mjs), so validate a scratch copy with the field stripped.
+# The copy lives under dist/ so its aipm.config.ts still resolves this repo's node_modules.
 check:
-	pnpm exec aipm validate
+	@rm -rf $(CHECK_DIR) && mkdir -p $(CHECK_DIR)
+	@rsync -a --exclude .git --exclude node_modules --exclude dist ./ $(CHECK_DIR)/
+	@node scripts/claude-privacy-url.mjs $(CHECK_DIR)/$(PLUGIN_DIR) --strip
+	pnpm exec aipm validate $(CHECK_DIR)
+	@rm -rf $(CHECK_DIR)
 
 package: build check
 	@rm -rf dist && mkdir -p $(STAGE)
 	@# OpenAI's submission portal wants review test cases under `extensions.com.openai`, but aipm's
 	@# codex manifest schema is strict and rejects an `extensions` key, so the block lives in
 	@# review.json and is folded into a staging copy of the manifest here. Drop this once aipm
-	@# allows the key and keep the cases in the manifest instead. The same script copies the Codex
-	@# privacy policy URL into the Claude manifest as privacyPolicyUrl, which Claude's directory
-	@# submission reads but aipm's claude schema also rejects.
+	@# allows the key and keep the cases in the manifest instead.
 	cp -R $(PLUGIN_DIR)/. $(STAGE)/
 	node scripts/inject-review.mjs $(STAGE)
 	@# Zip from inside the staging copy so manifests sit at the archive root.
