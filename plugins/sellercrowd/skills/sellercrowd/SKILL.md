@@ -1,11 +1,11 @@
 ---
 name: sellercrowd
-description: Use for media sales intelligence from SellerCrowd, an invite-only community and org chart database for media sellers. Covers who handles an advertiser's media and at which agency, contacts by channel or duty (programmatic, CTV, OOH, audio, social and more), agency office rosters, RFPs, budgets, spending signals, account moves and market trends by vertical, geography or audience. Use when the user asks a media sales question about an advertiser, the agencies and teams that handle its media, or the buyers and planners on those teams, including building a media prospect list or preparing outreach to them. Also use when the user wants to share or post intel with the community.
+description: Use for media sales intelligence from SellerCrowd, a community and org chart database for media sellers. Covers who handles an advertiser's media and at which agency, contacts by channel or duty (programmatic, CTV, OOH, audio, social and more), agency office rosters, RFPs, budgets, spending signals, account moves and market trends by vertical, geography or audience. Use when the user asks a media sales question about an advertiser, the agencies and teams that handle its media, or the buyers and planners on those teams, including building a media prospect list or preparing outreach to them. Also use when the user wants to share or post intel with the community.
 ---
 
 # SellerCrowd
 
-SellerCrowd is an invite-only intelligence platform for media salespeople. It has two parts:
+SellerCrowd is an market intelligence platform for media salespeople. It has two parts:
 
 - **Org charts**: a living database of advertisers, their agencies, the teams that handle each account, and the people on those teams. Teams and people are tagged with duties: channel (Programmatic, CTV/OTT, OOH/DOOH, Audio, Social, Display, Search, Digital Video, Print, Linear TV), audience, brand or business line, geography, campaign goal, and planning step (research, strategy, planning, buying, activation).
 - **Posts**: anonymous community intel about contacts, RFPs, budgets, spending, campaign details, account moves, media reviews, hires and departures.

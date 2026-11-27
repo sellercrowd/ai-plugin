@@ -12,7 +12,7 @@
   "interface": {
     "displayName": "SellerCrowd",
     "shortDescription": "Media sales intel & org charts",
-    "longDescription": "SellerCrowd is an invite-only intelligence platform for media sellers. Search living org charts of advertisers, their agencies, the teams that handle each account and the people on them, tagged by channel (programmatic, CTV, OOH, audio, social and more), geography and planning step. Search anonymous community intel on RFPs, budgets, spending signals, account moves, media reviews and hires. Build prospect lists, prepare outreach, and share your own intel with the community.",
+    "longDescription": "SellerCrowd is an intelligence platform for media sellers. Search living org charts of advertisers, their agencies, the teams that handle each account and the people on them, tagged by channel (programmatic, CTV, OOH, audio, social and more), geography and planning step. Search anonymous community intel on RFPs, budgets, spending signals, account moves, media reviews and more. Build prospect lists, prepare outreach, and share your own intel with the community.",
     "developerName": "SellerCrowd Inc.",
     "category": "Sales",
     "capabilities": ["Search org charts", "Search community intel", "Share intel"],
