@@ -7,6 +7,7 @@
     "url": "https://sellercrowd.com"
   },
   "homepage": "https://sellercrowd.com",
+  "repository": "https://github.com/sellercrowd/ai-plugin",
   "keywords": ["SC", "org charts", "sales"],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
@@ -18,7 +19,7 @@
     "category": "Sales",
     "capabilities": ["Search org charts", "Search community intel", "Share intel"],
     "websiteURL": "https://sellercrowd.com",
-    "supportURL": "https://sellercrowd.com",
+    "supportURL": "https://help.sellercrowd.com",
     "privacyPolicyURL": "https://sellercrowd.com/privacy",
     "termsOfServiceURL": "https://sellercrowd.com/terms",
     "defaultPrompt": [

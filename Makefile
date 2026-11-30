@@ -43,8 +43,8 @@ help:
 	@echo "make release                Ask for a version, then commit, tag and push it"
 	@echo "make release VERSION=x.y.z  Same, without the prompts"
 
-# `aipm build` validates too, so it runs with the fields aipm rejects (displayName, privacyPolicyUrl)
-# stripped from the Claude manifest, which are then set again (also when the build fails, to leave
+# `aipm build` validates too, so it runs with the fields aipm rejects (listed in
+# scripts/claude-extra-fields.mjs) stripped from the Claude manifest, which are then set again (also when the build fails, to leave
 # the tree as it was).
 build:
 	@node scripts/claude-extra-fields.mjs $(PLUGIN_DIR) --strip
@@ -61,7 +61,7 @@ publish:
 	@$(call COPY_PUBLISH,$(PUBLISH_DIR))
 	@echo "Regenerated $(PUBLISH_DIR) from $(PLUGIN_DIR)"
 
-# aipm's claude schema rejects displayName and privacyPolicyUrl, which Claude's directory reads from
+# aipm's claude schema rejects fields that Claude's directory reads from
 # the committed manifest (see scripts/claude-extra-fields.mjs), so validate a scratch copy with them
 # stripped.
 # The copy lives under dist/ so its aipm.config.ts still resolves this repo's node_modules.

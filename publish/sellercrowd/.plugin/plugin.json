@@ -8,6 +8,7 @@
     "url": "https://sellercrowd.com"
   },
   "homepage": "https://sellercrowd.com",
+  "repository": "https://github.com/sellercrowd/ai-plugin",
   "keywords": ["SC", "org charts", "sales"],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json"

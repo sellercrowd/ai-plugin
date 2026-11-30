@@ -9,10 +9,14 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 // Claude manifest key -> where to read its value in the Codex manifest, and the Claude key it
-// follows, to keep the manifest in a readable order.
+// follows, to keep the manifest in a readable order. A field the Codex manifest has no counterpart
+// for reads a fixed value instead.
 const FIELDS = {
   displayName: { from: (codex) => codex.interface?.displayName, source: 'interface.displayName', after: 'name' },
   privacyPolicyUrl: { from: (codex) => codex.interface?.privacyPolicyURL, source: 'interface.privacyPolicyURL' },
+  termsOfServiceUrl: { from: (codex) => codex.interface?.termsOfServiceURL, source: 'interface.termsOfServiceURL' },
+  supportUrl: { from: (codex) => codex.interface?.supportURL, source: 'interface.supportURL' },
+  documentationUrl: { from: () => 'https://help.sellercrowd.com', source: 'documentationUrl' },
 };
 
 const [pluginDir, flag] = process.argv.slice(2);
