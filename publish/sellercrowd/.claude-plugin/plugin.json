@@ -8,6 +8,11 @@
     "url": "https://sellercrowd.com"
   },
   "homepage": "https://sellercrowd.com",
+  "keywords": [
+    "SC",
+    "org charts",
+    "sales"
+  ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "license": "Apache-2.0",
