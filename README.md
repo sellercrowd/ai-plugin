@@ -4,6 +4,11 @@ Plugin marketplace for SellerCrowd's AI assistant plugin, authored with
 [`@ai-plugin-marketplace/cli`](https://www.npmjs.com/package/@ai-plugin-marketplace/cli).
 The plugin source lives in [`plugins/sellercrowd`](plugins/sellercrowd).
 
+For directory submissions, Claude is pointed at the generated copy in
+[`publish/sellercrowd`](publish/sellercrowd), which is `plugins/sellercrowd` without the
+`aipm.config.ts` that Claude's directory rejects, and OpenAI gets the `make package` zip.
+`make build` regenerates the copy, so change `plugins/sellercrowd` and never `publish/sellercrowd`.
+
 Targets: Claude (`.claude-plugin/`), Codex / ChatGPT (`.codex-plugin/`, `.agents/plugins/`) and the
 portable Open Plugins format (`.plugin/`). Other hosts can be added with `aipm add-target`, but
 SellerCrowd sign-in only accepts clients on its CIMD allowlist.

@@ -1,0 +1,31 @@
+{
+  "name": "sellercrowd",
+  "version": "0.0.14",
+  "description": "Search SellerCrowd intel on advertisers, agencies, RFPs and org charts from your AI assistant",
+  "author": {
+    "name": "SellerCrowd Inc.",
+    "url": "https://sellercrowd.com"
+  },
+  "homepage": "https://sellercrowd.com",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "SellerCrowd",
+    "shortDescription": "Media sales intel & org charts",
+    "longDescription": "SellerCrowd is an intelligence platform for media sellers. Search living org charts of advertisers, their agencies, the teams that handle each account and the people on them, tagged by channel (programmatic, CTV, OOH, audio, social and more), geography and planning step. Search anonymous community intel on RFPs, budgets, spending signals, account moves, media reviews and more. Build prospect lists, prepare outreach, and share your own intel with the community.",
+    "developerName": "SellerCrowd Inc.",
+    "category": "Sales",
+    "capabilities": ["Search org charts", "Search community intel", "Share intel"],
+    "websiteURL": "https://sellercrowd.com",
+    "supportURL": "https://sellercrowd.com",
+    "privacyPolicyURL": "https://sellercrowd.com/privacy",
+    "termsOfServiceURL": "https://sellercrowd.com/terms",
+    "defaultPrompt": [
+      "Who runs social at Chipotle?",
+      "Who handles BlackRock at WPP Media?",
+      "I've heard that Disney is dropping OMD LA as planning agency"
+    ],
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  }
+}

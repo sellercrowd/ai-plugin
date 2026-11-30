@@ -1,0 +1,14 @@
+{
+  "name": "sellercrowd",
+  "version": "0.0.14",
+  "description": "Search SellerCrowd intel on advertisers, agencies, RFPs and org charts from your AI assistant",
+  "author": {
+    "name": "SellerCrowd Inc.",
+    "url": "https://sellercrowd.com"
+  },
+  "homepage": "https://sellercrowd.com",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "license": "Apache-2.0",
+  "privacyPolicyUrl": "https://sellercrowd.com/privacy"
+}
