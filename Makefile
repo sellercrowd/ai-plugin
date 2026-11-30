@@ -43,11 +43,12 @@ help:
 	@echo "make release                Ask for a version, then commit, tag and push it"
 	@echo "make release VERSION=x.y.z  Same, without the prompts"
 
-# `aipm build` validates too, so it runs with privacyPolicyUrl stripped from the Claude manifest,
-# which is then set again (also when the build fails, to leave the tree as it was).
+# `aipm build` validates too, so it runs with the fields aipm rejects (displayName, privacyPolicyUrl)
+# stripped from the Claude manifest, which are then set again (also when the build fails, to leave
+# the tree as it was).
 build:
-	@node scripts/claude-privacy-url.mjs $(PLUGIN_DIR) --strip
-	@pnpm exec aipm build; status=$$?; node scripts/claude-privacy-url.mjs $(PLUGIN_DIR) && exit $$status
+	@node scripts/claude-extra-fields.mjs $(PLUGIN_DIR) --strip
+	@pnpm exec aipm build; status=$$?; node scripts/claude-extra-fields.mjs $(PLUGIN_DIR) && exit $$status
 	@$(MAKE) --no-print-directory publish
 
 # Committed copy of the plugin without aipm.config.ts, because the Claude plugin directory only
@@ -60,14 +61,15 @@ publish:
 	@$(call COPY_PUBLISH,$(PUBLISH_DIR))
 	@echo "Regenerated $(PUBLISH_DIR) from $(PLUGIN_DIR)"
 
-# aipm's claude schema rejects privacyPolicyUrl, which Claude's directory requires in the committed
-# manifest (see scripts/claude-privacy-url.mjs), so validate a scratch copy with the field stripped.
+# aipm's claude schema rejects displayName and privacyPolicyUrl, which Claude's directory reads from
+# the committed manifest (see scripts/claude-extra-fields.mjs), so validate a scratch copy with them
+# stripped.
 # The copy lives under dist/ so its aipm.config.ts still resolves this repo's node_modules.
 check:
 	@rm -rf $(CHECK_DIR) && mkdir -p $(CHECK_DIR)
 	@# publish/ is a config-less copy of the plugin, so it is left out rather than validated twice.
 	@rsync -a --exclude .git --exclude node_modules --exclude dist --exclude publish ./ $(CHECK_DIR)/
-	@node scripts/claude-privacy-url.mjs $(CHECK_DIR)/$(PLUGIN_DIR) --strip
+	@node scripts/claude-extra-fields.mjs $(CHECK_DIR)/$(PLUGIN_DIR) --strip
 	pnpm exec aipm validate $(CHECK_DIR)
 	@rm -rf $(CHECK_DIR)
 	@$(MAKE) --no-print-directory check-publish
