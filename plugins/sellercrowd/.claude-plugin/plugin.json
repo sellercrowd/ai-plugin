@@ -1,7 +1,7 @@
 {
   "name": "sellercrowd",
   "displayName": "SellerCrowd",
-  "version": "0.0.17",
+  "version": "0.0.18",
   "description": "Search SellerCrowd intel on advertisers, agencies, RFPs and org charts from your AI assistant",
   "author": {
     "name": "SellerCrowd Inc.",
