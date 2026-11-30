@@ -25,6 +25,10 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # Before the build, which regenerates publish/ and would hide that it was committed stale.
+      - name: Verify publish/ matches the plugin source
+        run: make check-publish
+
       - name: Build plugins
         run: make build
 

@@ -6,6 +6,15 @@ MANIFESTS := $(wildcard $(PLUGIN_DIR)/.*-plugin/plugin.json $(PLUGIN_DIR)/.plugi
 STAGE := dist/stage
 # Scratch copy of the repo that `make check` validates.
 CHECK_DIR := dist/check
+# Committed copy of the plugin that the Claude plugin directory is submitted from (see `publish`).
+PUBLISH_DIR := publish/$(PLUGIN)
+# Scratch regeneration of that copy, which `make check` diffs against the committed one.
+PUBLISH_CHECK_DIR := dist/publish-check
+
+# Writes the published copy into $(1). Both `publish` and the freshness guard in `check` go through
+# this, so the guard can never disagree with what the generator produces.
+COPY_PUBLISH = rm -rf $(1) && mkdir -p $(1) && \
+	rsync -a --exclude aipm.config.ts --exclude review.json $(PLUGIN_DIR)/ $(1)/
 # Version as stamped into the generated manifest by `aipm build`.
 CURRENT_VERSION = $(shell node -p "require('./$(PLUGIN_DIR)/.claude-plugin/plugin.json').version")
 NEXT_PATCH = $(shell echo $(CURRENT_VERSION) | awk -F. '{print $$1"."$$2"."$$3+1}')
@@ -20,11 +29,13 @@ printf "New version [$(SUGGESTED_VERSION)]: "; read v; v=$${v:-$(SUGGESTED_VERSI
 echo "$$v" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$$' || { echo "Version must look like x.y.z"; exit 1; }
 endef
 
-.PHONY: help build check package zip bump release _preflight _bump _release
+.PHONY: help build check check-publish publish package zip bump release _preflight _bump _release
 
 help:
-	@echo "make build                  Regenerate plugin artifacts"
+	@echo "make build                  Regenerate plugin artifacts and publish/$(PLUGIN)"
 	@echo "make check                  Validate plugins"
+	@echo "make publish                Regenerate publish/$(PLUGIN) only"
+	@echo "make check-publish          Fail if publish/$(PLUGIN) is out of sync with the source"
 	@echo "make package                Build dist/$(PLUGIN)-<version>.zip"
 	@echo "make zip                    Build the zip and reveal it in Finder, for a local upload"
 	@echo "make bump                   Ask for a version and set it locally (no commit, tag or push)"
@@ -37,16 +48,51 @@ help:
 build:
 	@node scripts/claude-privacy-url.mjs $(PLUGIN_DIR) --strip
 	@pnpm exec aipm build; status=$$?; node scripts/claude-privacy-url.mjs $(PLUGIN_DIR) && exit $$status
+	@$(MAKE) --no-print-directory publish
+
+# Committed copy of the plugin without aipm.config.ts, because the Claude plugin directory only
+# accepts Markdown, text, JSON, YAML and images inside a submitted folder and rejects the .ts config
+# from an unverified organization, so `publish/$(PLUGIN)` is submitted instead of `$(PLUGIN_DIR)`.
+# review.json is left out too: it is OpenAI submission metadata, not part of the Claude plugin.
+# Delete this target and the folder once aipm reads its config from the repo root.
+publish:
+	@# Rebuilt from scratch each time, so a file deleted from the source disappears here too.
+	@$(call COPY_PUBLISH,$(PUBLISH_DIR))
+	@echo "Regenerated $(PUBLISH_DIR) from $(PLUGIN_DIR)"
 
 # aipm's claude schema rejects privacyPolicyUrl, which Claude's directory requires in the committed
 # manifest (see scripts/claude-privacy-url.mjs), so validate a scratch copy with the field stripped.
 # The copy lives under dist/ so its aipm.config.ts still resolves this repo's node_modules.
 check:
 	@rm -rf $(CHECK_DIR) && mkdir -p $(CHECK_DIR)
-	@rsync -a --exclude .git --exclude node_modules --exclude dist ./ $(CHECK_DIR)/
+	@# publish/ is a config-less copy of the plugin, so it is left out rather than validated twice.
+	@rsync -a --exclude .git --exclude node_modules --exclude dist --exclude publish ./ $(CHECK_DIR)/
 	@node scripts/claude-privacy-url.mjs $(CHECK_DIR)/$(PLUGIN_DIR) --strip
 	pnpm exec aipm validate $(CHECK_DIR)
 	@rm -rf $(CHECK_DIR)
+	@$(MAKE) --no-print-directory check-publish
+
+# The Claude directory serves $(PUBLISH_DIR) straight off the default branch, so a copy left stale
+# by an edit to $(PLUGIN_DIR) would ship an out-of-date skill and tool descriptions to real users
+# with nothing visibly wrong in the repo. Regenerate into a scratch dir and fail on any difference.
+# Run this before `build`, not after: `build` rewrites $(PUBLISH_DIR) and would mask the drift.
+check-publish:
+	@$(call COPY_PUBLISH,$(PUBLISH_CHECK_DIR))
+	@diff -r $(PUBLISH_CHECK_DIR) $(PUBLISH_DIR) >/dev/null 2>&1 || { \
+		echo; \
+		echo "ERROR: $(PUBLISH_DIR) is out of sync with $(PLUGIN_DIR)."; \
+		echo "The Claude plugin directory serves $(PUBLISH_DIR) from the default branch,"; \
+		echo "so it would ship a stale plugin. Fix it with:"; \
+		echo; \
+		echo "    make publish && git add $(PUBLISH_DIR)"; \
+		echo; \
+		echo "Differences (left: regenerated, right: committed):"; \
+		diff -r $(PUBLISH_CHECK_DIR) $(PUBLISH_DIR) || true; \
+		rm -rf $(PUBLISH_CHECK_DIR); \
+		exit 1; \
+	}
+	@rm -rf $(PUBLISH_CHECK_DIR)
+	@echo "$(PUBLISH_DIR) is in sync with $(PLUGIN_DIR)."
 
 package: build check
 	@rm -rf dist && mkdir -p $(STAGE)
