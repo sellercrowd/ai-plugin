@@ -33,7 +33,7 @@ The plugin connects the SellerCrowd MCP server at `https://sellercrowd.com/mcp`,
 | `search_org_charts` | Searches advertisers, agencies, teams and people, with titles, emails and duties (channel, audience, brand, geography, planning step). |
 | `more_org_charts` | Fetches the rest of an org chart list that `search_org_charts` cut short. |
 | `search_sellercrowd` | Searches community posts: RFPs, budgets, spending signals, account moves, hires and departures. |
-| `contribute` | Shares your own intel with the SellerCrowd community, optionally under a burner alias. It is the only tool that writes. |
+| `contribute` | Shares your own intel with the SellerCrowd community, under a burner alias unless you ask to post under your own profile. It is the only tool that writes. |
 
 ## Install
 
