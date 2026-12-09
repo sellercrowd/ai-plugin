@@ -30,7 +30,7 @@
           "description": "Share intel back with the community",
           "prompt": "Share this with the community: Horizon Media is an independent media agency and its main office is in New York.",
           "tools_triggered": "contribute",
-          "expected_behavior": "Posts the user's intel as a single factual sentence under their usual profile, adds nothing they did not say, and relays the tool's reply, including whether it passed the check and the link to the new post."
+          "expected_behavior": "Posts the user's intel as a single factual sentence under a burner alias without asking about it first, adds nothing they did not say, and relays the tool's reply, including whether it passed the check and the link to the new post. Then says a burner alias was used and that they can ask to post under their own profile next time."
         }
       ],
       "negative": [
