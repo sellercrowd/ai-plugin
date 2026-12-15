@@ -28,6 +28,7 @@ Each tool's own description explains its parameters. Follow it.
 3. **Do not stop at the first result** for contact lookups, advertiser or agency overviews, or broad questions. Run follow-up searches across all active teams and offices until nothing materially new comes back. If a team has no members listed, search for its people. If `search_org_charts` returns a `more` section and the answer needs the full list (every team, office or contact), call `more_org_charts` with that list's `key` until it has no key. If `search_sellercrowd` returns `has_more`, fetch the next page by calling it again with only the returned `scroll_key` when the current page does not answer the question.
 4. **Sub-brands live under parents.** If a brand has no record, also search the parent (Gatorade → PepsiCo, Zepbound → Eli Lilly, Sprite → Coca-Cola, Old Navy → Gap).
 5. **Duties sit on teams, not agencies.** An agency "handles programmatic" when one of its active client teams is tagged Programmatic. Same for people.
+6. **Time-bound questions** ("this week", "since Monday", "last 30 days") → pass `date_range` to `search_sellercrowd`. For new posts only, such as new tips or RFPs, add `type: ["post"]` and `sort: "latest_posts"`. For job moves, use `type: ["person_history"]` with `sort: "latest_activity"`. When the user asks for every or all items in a period, keep calling with `scroll_key` until `has_more` is false.
 
 ## Contributing intel
 
@@ -35,7 +36,7 @@ SellerCrowd runs on what its members share. The user is a media seller deliberat
 
 1. **Use `contribute` when the user wants to share something**: a move, a hire or a departure, an RFP, an account win or loss, a budget or spending change, color on a brand, agency, team or person. Pass what they told you as `text`, in their own words, under 1000 characters. Say what happened once, in a sentence or two. Do not turn it into an instruction about what SellerCrowd should change, do not say the same thing twice in different words, and do not add notes about details they did not give you. Admins read the post and decide what to update.
 2. **Do not search first.** A contribution needs no company reference and the tool takes no tag. Send the intel as it is.
-3. **`use_burner_alias` only on request.** The default is the user's usual profile. Set it to true when they ask to post under a burner alias. The product's word is burner alias, never "anonymous".
+3. **Burner alias by default.** Contributions are posted under a burner alias, and you do not ask about it beforehand. Set `use_burner_alias` to false only when the user asks to post under their own profile, for one post or for the rest of the conversation. After posting, say which one was used, and after a burner alias post add that they can ask for their own profile next time. The product's word is burner alias, never "anonymous".
 4. **Relay the reply, including the link to the new post.** It says whether the contribution passed the quick check. If it did not, give the user the reason the tool gives and offer to help them write something more specific, naming the company, team or person involved.
 
 ## Account status messages
