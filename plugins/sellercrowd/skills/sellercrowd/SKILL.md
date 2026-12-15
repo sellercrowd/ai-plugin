@@ -28,6 +28,7 @@ Each tool's own description explains its parameters. Follow it.
 3. **Do not stop at the first result** for contact lookups, advertiser or agency overviews, or broad questions. Run follow-up searches across all active teams and offices until nothing materially new comes back. If a team has no members listed, search for its people. If `search_org_charts` returns a `more` section and the answer needs the full list (every team, office or contact), call `more_org_charts` with that list's `key` until it has no key. If `search_sellercrowd` returns `has_more`, fetch the next page by calling it again with only the returned `scroll_key` when the current page does not answer the question.
 4. **Sub-brands live under parents.** If a brand has no record, also search the parent (Gatorade → PepsiCo, Zepbound → Eli Lilly, Sprite → Coca-Cola, Old Navy → Gap).
 5. **Duties sit on teams, not agencies.** An agency "handles programmatic" when one of its active client teams is tagged Programmatic. Same for people.
+6. **Time-bound questions** ("this week", "since Monday", "last 30 days") → pass `date_range` to `search_sellercrowd`. For new posts only, such as new tips or RFPs, add `type: ["post"]` and `sort: "latest_posts"`. For job moves, use `type: ["person_history"]` with `sort: "latest_activity"`.
 
 ## Contributing intel
 

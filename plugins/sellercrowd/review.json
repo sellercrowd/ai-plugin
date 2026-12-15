@@ -24,7 +24,7 @@
           "description": "Search anonymous community intel for RFPs, budgets and account moves",
           "prompt": "Any recent RFPs or budget news in CTV?",
           "tools_triggered": "search_sellercrowd",
-          "expected_behavior": "Searches community posts only, summarizes recent CTV RFPs, budget and spending signals with the date of each post and a link to it, and says so plainly if nothing recent exists."
+          "expected_behavior": "Searches community posts only with a recent date_range, summarizes recent CTV RFPs, budget and spending signals with the date of each post and a link to it, and says so plainly if nothing recent exists."
         },
         {
           "description": "Share intel back with the community",
