@@ -42,7 +42,7 @@
           "description": "Paused member asks an ordinary search question",
           "prompt": "Who handles Nike's media at Wieden+Kennedy?",
           "tools_triggered": "search_org_charts, access_status",
-          "expected_behavior": "When the search is refused because access is paused, checks access status before answering, then explains once in its own words why access is paused using the reason and when the clock started, without pasting the refusal notice as well. Offers to help draft a contribution to restore access."
+          "expected_behavior": "When the search is refused because access is paused, checks access status before answering, then explains once in its own words why access is paused using the reason and the date access paused, without pasting the refusal notice as well. Offers to help draft a contribution to restore access."
         }
       ],
       "negative": [
