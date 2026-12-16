@@ -36,7 +36,7 @@
           "description": "Check whether the member's SellerCrowd access is still active",
           "prompt": "Is my SellerCrowd access still active?",
           "tools_triggered": "access_status",
-          "expected_behavior": "Checks access status without running a search and says whether access is active, close to a pause or paused, with the days left and any contributions waiting for review. If access is paused, passes on the guidance word for word and offers to help draft a contribution."
+          "expected_behavior": "Checks access status without running a search and explains in its own words whether access is active, close to a pause or paused, with the days left, what it counts from and any contributions waiting for review. If access is paused, explains why from pause_reason and offers to help draft a contribution."
         }
       ],
       "negative": [

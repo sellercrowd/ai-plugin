@@ -46,7 +46,7 @@ A tool result can end with a SellerCrowd notice for the member: a message about 
 
 - **Pass it on word for word.** Put the notice at the end of your answer, after the intel they asked for, as a short paragraph of its own. Don't leave it out: a notice that access will be paused in a few days may be the only warning the user gets.
 - **A paused account is not a failure.** The search tools stay off until the user shares intel and it is approved. Say that plainly. Offer to draft a contribution for the user from intel they share with you, and post it with `contribute` once they confirm the text.
-- **Check `access_status` first in scheduled or long runs.** If `status` is `paused`, pass `guidance` on word for word and stop instead of searching. Also use it when the user asks about their access, gems or pending contributions.
+- **Check `access_status` first in scheduled or long runs.** If `status` is `paused`, stop instead of searching, explain in your own words why using `pause_reason` and `counting_from`, and offer to help write a contribution. Also use it when the user asks about their access, gems or pending contributions.
 
 ## Source of truth
 
