@@ -34,6 +34,7 @@ The plugin connects the SellerCrowd MCP server at `https://sellercrowd.com/mcp`,
 | `more_org_charts` | Fetches the rest of an org chart list that `search_org_charts` cut short. |
 | `search_sellercrowd` | Searches community posts: RFPs, budgets, spending signals, account moves, hires and departures. |
 | `contribute` | Shares your own intel with the SellerCrowd community, under a burner alias unless you ask to post under your own profile. It is the only tool that writes. |
+| `access_status` | Shows whether your SellerCrowd access is active, close to a pause or paused, your last counting contribution, contributions waiting for review and your gems. It works even while access is paused. |
 
 ## Install
 
